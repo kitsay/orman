@@ -1,11 +1,10 @@
 struct Orman;
 
+#[allow(dead_code)]
 impl Orman {
     #[cfg(unix)]
     fn daemonize() -> Result<(), Box<dyn std::error::Error>> {
         // false, false = go to "/" and silence input/output
-        /// Hello 
-        /*Hello*/
         nix::unistd::daemon(false, false)?;
         Ok(())
     }
