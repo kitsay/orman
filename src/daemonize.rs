@@ -1,16 +1,16 @@
-struct Orman;
+pub struct Orman;
 
 #[allow(dead_code)]
 impl Orman {
     #[cfg(unix)]
-    fn daemonize() -> Result<(), Box<dyn std::error::Error>> {
+    pub fn daemonize() -> Result<(), Box<dyn std::error::Error>> {
         // false, false = go to "/" and silence input/output
         nix::unistd::daemon(false, false)?;
         Ok(())
     }
 
     #[cfg(windows)]
-    fn daemonize() -> Result<(), Box<dyn std::error::Error>> {
+    pub fn daemonize() -> Result<(), Box<dyn std::error::Error>> {
         use std::os::windows::process::CommandExt;
         use windows::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS};
 
